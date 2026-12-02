@@ -282,6 +282,12 @@
     </div>
 
     <aside class="scene-props-panel">
+      <details class="scene-tool-panel" id="blackboardPanel" hidden>
+        <summary class="scene-tool-title">Blackboard</summary>
+        <label class="devf-label" for="blackboardVariables">Variables</label>
+        <select id="blackboardVariables" class="devf-select"></select>
+        <button id="blackboardAdd" type="button" class="button compact">Add variable</button>
+      </details>
       <div class="scene-tool-panel">
         <div class="scene-tool-title">Place Objects</div>
         <input id="placeObjectInput" type="hidden">

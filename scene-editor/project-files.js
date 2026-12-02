@@ -14,7 +14,7 @@ const SAVE_FORMAT_DATA_VERSION = 3;
 // Newest PUBG build we have confirmed values for, read off a .pugc that build saved. Unlike
 // SAVE_FORMAT_DATA_VERSION this changes every patch, so it is a floor and not a target: the catalog's
 // saveFormat.json wins whenever it is newer, and this only covers a catalog that is stale or unloaded.
-const SAVE_FORMAT_BUILD_VERSION = '2608.1.1';
+const SAVE_FORMAT_BUILD_VERSION = '2612.1.1';
 
 // Compares dotted numeric build strings ("2608.1.1" > "2607.1.2"). Non-numeric or malformed segments
 // sort as 0, so a surprise format degrades to "not newer" rather than throwing mid-save.

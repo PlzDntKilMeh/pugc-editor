@@ -60,6 +60,7 @@ import {
 } from './scene-editor/catalog-utils.js';
 import {
   buildPlacementRows,
+  blackboardDevice,
   placementCategories,
   selectedCatalogValue as formatSelectedCatalogValue,
 } from './scene-editor/placement-catalog.js';
@@ -3081,7 +3082,8 @@ function selectItem(item, { add = false, toggle = false } = {}) {
     normalOpacity: nrmOpacity,
   });
   if (selected) {
-    transformControls.attach(selected.group);
+    if (isBoardVariable(selected)) transformControls.detach();
+    else transformControls.attach(selected.group);
     updatePropsPanel(selected);
     refreshListSelection();
     scrollListToSelected();
@@ -3597,7 +3599,32 @@ function updateGridPropsPanel(tool) {
 
 let filterText = '';
 
+function isBoardVariable(item, device = blackboardDevice(catalog)) {
+  return device && Number(item.ueObj?.objectId) === Number(device.objectId);
+}
+
+function renderBlackboard() {
+  const panel = document.getElementById('blackboardPanel');
+  const device = blackboardDevice(catalog);
+  panel.hidden = !device;
+  if (!device) return;
+  const select = document.getElementById('blackboardVariables');
+  const variables = ITEMS.filter(item => isBoardVariable(item, device));
+  select.replaceChildren(new Option(variables.length ? 'Choose a variable' : 'No variables', ''));
+  for (const item of variables) {
+    const obj = item.ueObj;
+    let props;
+    try { props = JSON.parse(obj.devicePropertyData); } catch { props = {}; }
+    const name = obj.userDeviceName || 'Variable ' + obj.deviceIndex;
+    const value = props.variableType === 'Bool' ? Boolean(props.defaultValue) : props.defaultValue;
+    const option = new Option([name, props.scope, props.variableType, value].filter(part => part != null).join(' · '), obj.deviceIndex);
+    select.add(option);
+  }
+  select.value = selected && isBoardVariable(selected, device) ? String(selected.ueObj.deviceIndex) : '';
+}
+
 function renderList() {
+  renderBlackboard();
   renderObjectList({
     list: document.getElementById('objList'),
     countEl: document.getElementById('objCount'),
@@ -3890,9 +3917,10 @@ async function main() {
       catalog,
       translateText: tr,
       getEnums: () => localizedEnums(),
-      getPlacedDevices: (allowedObjectIds) => propsPanelReferenceMode
-        ? referencePlacedDevices(allowedObjectIds)
-        : getPlacedDevices(allowedObjectIds),
+      getPlacedDevices: (allowedObjectIds, variablesOnly) => {
+        const ids = variablesOnly ? [blackboardDevice(catalog)?.objectId] : allowedObjectIds;
+        return propsPanelReferenceMode ? referencePlacedDevices(ids) : getPlacedDevices(ids);
+      },
       getTagSuggestions: () => propsPanelReferenceMode
         ? referenceUsedDeviceTags()
         : usedDeviceTags(),
@@ -3912,6 +3940,7 @@ async function main() {
         commitHistory('Rename Device');
       },
       onDevicePropertyChange(ueObj) {
+        if (Number(ueObj.objectId) === blackboardDevice(catalog)?.objectId) renderBlackboard();
         commitHistory('Edit Device Properties');
         updateDeviceLinkLines();
         const it = ITEMS.find(i => i.ueObj === ueObj);
@@ -3989,6 +4018,27 @@ async function main() {
     document.getElementById('chkAiPaths').checked = showAiPaths;
     document.getElementById('chkDeviceIcons').checked = showDeviceIcons;
     projectFiles.startDefaultProject();
+    document.getElementById('blackboardVariables').addEventListener('change', event => {
+      const item = ITEMS.find(entry => isBoardVariable(entry) && String(entry.ueObj.deviceIndex) === event.target.value);
+      if (item) selectItem(item);
+    });
+    document.getElementById('blackboardAdd').addEventListener('click', () => {
+      const device = blackboardDevice(catalog);
+      if (!device || !getPugcObjects()) return;
+      beginHistory('Add variable');
+      const object = newSceneObject(device.objectId, new THREE.Vector3(), new THREE.Quaternion());
+      object.userDeviceName = 'Variable ' + object.deviceIndex;
+      const props = JSON.parse(object.devicePropertyData);
+      props.defaultValue = 0;
+      object.devicePropertyData = JSON.stringify(props);
+      object.spawnWeight = device.spawnWeight ?? 1;
+      object.groupId = -1;
+      const item = addSceneObject(object);
+      if (!item) { cancelHistory(); return; }
+      selectItem(item);
+      renderList();
+      commitHistory('Add variable');
+    });
     document.getElementById('placeObjectButton')?.addEventListener('click', e => {
       e.stopPropagation();
       const menu = document.getElementById('placeObjectMenu');

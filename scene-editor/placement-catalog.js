@@ -5,11 +5,17 @@ import {
   placementCategoryRank,
 } from './catalog-utils.js';
 
+export function blackboardDevice(catalog) {
+  return Object.values(catalog?.devices || {}).find(entry =>
+    entry.fields?.some(field => field.path === 'variableType' && field.unrealType === 'EVariableType'));
+}
+
 export function buildPlacementRows(catalog) {
+  const variable = blackboardDevice(catalog);
   return [
     ...Object.values(catalog.objects).map(entry => ({ ...entry, kind: 'Object' })),
     ...Object.values(catalog.devices).map(entry => ({ ...entry, kind: 'Device' })),
-  ].map(entry => {
+  ].filter(entry => String(entry.objectId) !== String(variable?.objectId)).map(entry => {
     const category = placementCategoryKey(entry);
     const label = catalogLabel(entry);
     const typeName = String(entry.rowName || entry.displayKey || entry.name || '')

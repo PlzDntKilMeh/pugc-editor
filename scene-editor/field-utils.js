@@ -28,6 +28,11 @@ export function enumOptions(field, enums) {
     key:          r.key,
     rowName:      r.rowName,
   }));
+  if (!rows.length && ['EVariableOperationInputType', 'EConditionInputType'].includes(enumName)) {
+    const values = enumName === 'EConditionInputType' ? ['ValueSource'] :
+      ['ValueSource', 'NumericOperationResult', 'BooleanOperationResult'];
+    rows = values.map(value => ({ value, label: value.replace(/([a-z])([A-Z])/g, '$1 $2') }));
+  }
   if (Array.isArray(v.selectEnums) && v.selectEnums.length) {
     const sel = new Set(v.selectEnums);
     rows = rows.filter(r => sel.has(r.value));

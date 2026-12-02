@@ -112,6 +112,10 @@ export function createPropsPanelController({
     const onChange = (path, value) => {
       const props = parseDeviceProps(ueObj);
       setPath(props, path, value);
+      if (path === 'variableType' && Object.hasOwn(props, 'defaultValue')) {
+        if (value === 'Bool') props.defaultValue = Number(Boolean(props.defaultValue));
+        if (value === 'Int') props.defaultValue = Math.trunc(props.defaultValue);
+      }
       ueObj.devicePropertyData = JSON.stringify(props);
       onDevicePropertyChange?.(ueObj);
       // Re-render when a field that controls other fields' visibility changes.

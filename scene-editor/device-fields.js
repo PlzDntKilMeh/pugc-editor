@@ -1,4 +1,5 @@
 import { validatorFor, enumOptions } from './field-utils.js';
+import { defaultDeviceFieldValue } from './device-defaults.js';
 
 function esc(s) {
   return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -197,7 +198,7 @@ function deviceOptions(field, getPlacedDevices) {
   if (!getPlacedDevices) return [];
   const v = validatorFor(field);
   const allowedIds = Array.isArray(v.availableDeviceObjectIdList) ? v.availableDeviceObjectIdList : [];
-  return getPlacedDevices(allowedIds);
+  return getPlacedDevices(allowedIds, field.path.endsWith('.valueSource.sourceDeviceInstanceId'));
 }
 
 function deviceRefKey(value) {
@@ -292,6 +293,8 @@ function structItemFieldHtml(cf, value, enums, items, getPlacedDevices) {
     const curKey = deviceRefKey(value);
     const optHtml = [
       `<option value=""${!curKey ? ' selected' : ''}>(None)</option>`,
+      curKey && curKey !== '-1:-1' && !placed.some(p => `${p.objectId}:${p.deviceIndex}` === curKey)
+        ? `<option selected value="${esc(curKey)}">${esc(curKey)} (unavailable)</option>` : '',
       ...placed.map(p => { const k = `${p.objectId}:${p.deviceIndex}`; return `<option value="${esc(k)}"${k === curKey ? ' selected' : ''}>${esc(p.label)}</option>`; }),
     ].join('');
     return `<label class="devf-label">${esc(cf.label)}</label>` +
@@ -301,6 +304,7 @@ function structItemFieldHtml(cf, value, enums, items, getPlacedDevices) {
 
   if (cf.type === 'Enum') {
     const opts = enumOptions(cf, enums);
+    if (value && !opts.some(option => option.value === value)) opts.push({ value, label: value });
     if (opts.length) {
       const hint = hintHtml(cf, value, opts);
       const optHtml = opts.map(o =>
@@ -341,7 +345,22 @@ function structItemFieldHtml(cf, value, enums, items, getPlacedDevices) {
 function renderStructArrayItemHtml(idx, item, childFields, enums, items, getPlacedDevices) {
   const fieldsHtml = childFields.map(cf => {
     const key = cf.path.split('[].')[1];
-    return `<div class="devf-field">${structItemFieldHtml(cf, item?.[key], enums, items, getPlacedDevices)}</div>`;
+    const [operand, member, leaf] = key.split('.');
+    const input = item?.[operand];
+    const source = input?.valueSource?.sourceType;
+    if (member === 'operationResultName' && input?.inputType === 'ValueSource') return '';
+    if (member === 'valueSource') {
+      if (input?.inputType && input.inputType !== 'ValueSource') return '';
+      if (leaf === 'fixedValue' && !['FixedNumeric', 'FixedBoolean'].includes(source)) return '';
+      if (leaf === 'sourceDeviceInstanceId' && source !== 'DeviceValue') return '';
+      if (leaf === 'presetValueType' && source !== 'PresetValue') return '';
+    }
+    const label = cf.label || key.replaceAll('.', ' · ').replace(/([a-z])([A-Z])/g, '$1 $2');
+    const value = getPath(item, key);
+    if (leaf === 'fixedValue' && source === 'FixedBoolean') {
+      return `<div class="devf-field"><label class="devf-label">${esc(label)}</label><select class="devf-select" data-devf-sa-key="${esc(key)}" data-devf-sa-type="number"><option value="0">False</option><option value="1"${value ? ' selected' : ''}>True</option></select></div>`;
+    }
+    return `<div class="devf-field">${structItemFieldHtml({ ...cf, label }, value, enums, items, getPlacedDevices)}</div>`;
   }).join('');
   return `<div class="devf-sa-item">` +
     `<div class="devf-sa-header"><span class="devf-sa-num">${idx + 1}</span><button class="devf-sa-remove" type="button" title="Remove">x</button></div>` +
@@ -445,30 +464,51 @@ function deviceArrayHtml(field, arr, elemField, getPlacedDevices) {
     `</div>`;
 }
 
-function bindStructArray(saEl, childFields, enums, items, getPlacedDevices, onChange) {
+let resultListIndex = 0;
+function bindStructArray(saEl, childFields, enums, items, getPlacedDevices, onChange, original) {
   const path = saEl.dataset.devfPath;
   const maxNum = parseInt(saEl.dataset.devfMax) || 999;
 
+  const rows = new WeakMap();
+  function refreshResultSuggestions() {
+    const names = new Map();
+    for (const el of saEl.querySelectorAll('.devf-sa-item')) {
+      const row = rows.get(el);
+      for (const input of el.querySelectorAll('input[data-devf-sa-key$=".operationResultName"]')) {
+        const operand = input.dataset.devfSaKey.split('.')[0];
+        if (operand === 'lhsInput') continue;
+        let list = input.nextElementSibling;
+        if (list?.tagName !== 'DATALIST') {
+          list = document.createElement('datalist');
+          list.id = 'result-options-' + (++resultListIndex);
+          input.after(list);
+          input.setAttribute('list', list.id);
+        }
+        list.replaceChildren(...Array.from(names.get(row[operand]?.inputType) || [], name => new Option(name, name)));
+      }
+      const result = row?.lhsInput;
+      if (result?.operationResultName && result.inputType !== 'ValueSource') {
+        if (!names.has(result.inputType)) names.set(result.inputType, new Set());
+        names.get(result.inputType).add(result.operationResultName);
+      }
+    }
+  }
   function getArrayValue() {
-    const result = [];
-    saEl.querySelectorAll('.devf-sa-item').forEach(itemEl => {
-      const item = {};
-      itemEl.querySelectorAll('[data-devf-sa-key]').forEach(input => {
-        const key = input.dataset.devfSaKey;
-        const type = input.dataset.devfSaType;
-        if (type === 'bool') item[key] = input.checked;
-        else if (type === 'number') item[key] = clampToInput(input.value === '' ? 0 : Number(input.value), input);
-        else if (type === 'device') item[key] = parseDeviceRefKey(input.value);
-        else if (type === 'item') {
-          const countEl = input.parentElement?.querySelector('[data-devf-sa-count]');
-          const rawCount = parseInt(countEl?.value) || 1;
-          const count = countEl ? clampToInput(rawCount, countEl) : rawCount;
-          item[key] = { itemId: input.value, itemCount: count };
-        } else item[key] = input.value;
-      });
-      result.push(item);
-    });
-    return result;
+    refreshResultSuggestions();
+    return Array.from(saEl.querySelectorAll('.devf-sa-item'), el => structuredClone(rows.get(el)));
+  }
+  function updateValue(row, input) {
+    const key = input.dataset.devfSaKey;
+    const type = input.dataset.devfSaType;
+    let value = input.value;
+    if (type === 'bool') value = input.checked;
+    if (type === 'number') value = clampToInput(Number(value), input);
+    if (type === 'device') value = parseDeviceRefKey(value) ?? (key.endsWith('.sourceDeviceInstanceId') ? {objectId:-1, deviceIndex:-1} : null);
+    if (type === 'item') {
+      const count = input.parentElement.querySelector('[data-devf-sa-count]');
+      value = { itemId: value, itemCount: count ? clampToInput(Number(count.value) || 1, count) : 1 };
+    }
+    setPath(row, key, value);
   }
 
   function updateAddButton() {
@@ -507,21 +547,55 @@ function bindStructArray(saEl, childFields, enums, items, getPlacedDevices, onCh
         if (input.dataset.devfSaType === 'item') {
           applyItemStackability(input.value, input.parentElement?.querySelector('[data-devf-sa-count]'), items);
         }
+        const control = input.hasAttribute('data-devf-sa-count') ? input.parentElement.querySelector('[data-devf-sa-key]') : input;
+        const row = rows.get(itemEl);
+        updateValue(row, control);
+        if (/\.(sourceType|inputType)$/.test(fieldKey || '')) {
+          const idx = Array.from(saEl.querySelectorAll('.devf-sa-item')).indexOf(itemEl);
+          const temp = document.createElement('div');
+          temp.innerHTML = renderStructArrayItemHtml(idx, row, childFields, enums, items, getPlacedDevices);
+          const replacement = temp.firstElementChild;
+          itemEl.replaceWith(replacement);
+          rows.set(replacement, row);
+          bindItemEvents(replacement);
+        }
         onChange(path, getArrayValue());
       });
     });
   }
 
-  saEl.querySelectorAll('.devf-sa-item').forEach(bindItemEvents);
+  saEl.querySelectorAll('.devf-sa-item').forEach((el, idx) => {
+    rows.set(el, structuredClone(original[idx]));
+    bindItemEvents(el);
+  });
+  refreshResultSuggestions();
 
   saEl.querySelector('.devf-sa-add')?.addEventListener('click', () => {
     const listEl = saEl.querySelector('.devf-sa-list');
     const idx = saEl.querySelectorAll('.devf-sa-item').length;
     if (idx >= maxNum) return;
     const temp = document.createElement('div');
-    temp.innerHTML = renderStructArrayItemHtml(idx, {}, childFields, enums, items, getPlacedDevices);
+    const row = {};
+    for (const cf of childFields) {
+      const key = cf.path.split('[].')[1];
+      let value = defaultDeviceFieldValue(cf, enums, _stringTables);
+      if (key.endsWith('.valueSource.sourceType')) value = 'FixedNumeric';
+      if (key.endsWith('.valueSource.fixedValue')) value = 0;
+      if (cf.type === 'Device') value = key.endsWith('.sourceDeviceInstanceId') ? {objectId:-1, deviceIndex:-1} : null;
+      setPath(row, key, value);
+    }
+    if (childFields.some(cf => cf.path.endsWith('[].lhsInput.inputType') && cf.unrealType === 'EVariableOperationInputType')) {
+      const used = new Set(getArrayValue().map(entry => entry.lhsInput?.operationResultName));
+      let suffix = 1;
+      while (used.has('Expression' + suffix)) suffix++;
+      row.lhsInput.inputType = 'NumericOperationResult';
+      row.lhsInput.operationResultName = 'Expression' + suffix;
+      row.operator = 'Add';
+    }
+    temp.innerHTML = renderStructArrayItemHtml(idx, row, childFields, enums, items, getPlacedDevices);
     const newItem = temp.firstElementChild;
     listEl.appendChild(newItem);
+    rows.set(newItem, row);
     bindItemEvents(newItem);
     updateAddButton();
     onChange(path, getArrayValue());
@@ -707,6 +781,7 @@ const SHOW_WHEN = {
 export const RERENDER_ON_CHANGE = new Set([
   ...Object.values(SHOW_WHEN).map(r => r.ctrl),
   'volumeShape',
+  'variableType',
   'shape',
   'tag',
   'targetPlayerTag',
@@ -818,7 +893,13 @@ export function renderDeviceFields(container, ueObj, devCatalog, enums, items, o
     for (const f of groupFields) {
       const dep = isDependentField(f);
       const hidden = hiddenByCondition(f);
-      html += `<div class="devf-field${dep ? ' devf-field--dep' : ''}"${hidden ? ' hidden' : ''}>${fieldHtml(f, getPath(props, f.path), enums, items, getPlacedDevices, allFields, getTagSuggestions)}</div>`;
+      const initialValue = f.path === 'defaultValue' && allFields.some(field => field.unrealType === 'EVariableType');
+      const field = { ...f, label: f.label || f.path.replace(/([a-z])([A-Z])/g, '$1 $2') };
+      if (initialValue && props.variableType === 'Int') field.type = 'Int';
+      const control = initialValue && props.variableType === 'Bool'
+        ? `<label class="devf-label">${esc(field.label)}</label><select class="devf-select" data-devf-path="${esc(f.path)}" data-devf-type="number"><option value="0">False</option><option value="1"${props.defaultValue ? ' selected' : ''}>True</option></select>`
+        : fieldHtml(field, getPath(props, f.path), enums, items, getPlacedDevices, allFields, getTagSuggestions);
+      html += `<div class="devf-field${dep ? ' devf-field--dep' : ''}"${hidden ? ' hidden' : ''}>${control}</div>`;
     }
     html += `</div>`;
   }
@@ -928,7 +1009,7 @@ export function renderDeviceFields(container, ueObj, devCatalog, enums, items, o
   container.querySelectorAll('[data-devf-type="struct-array"]').forEach(saEl => {
     const saPath = saEl.dataset.devfPath;
     const childFields = allFields.filter(cf => cf.path.startsWith(saPath + '[].') && cf.type !== 'Object');
-    bindStructArray(saEl, childFields, enums, items, getPlacedDevices, onChange);
+    bindStructArray(saEl, childFields, enums, items, getPlacedDevices, onChange, getPath(props, saPath) || []);
   });
 
   container.querySelectorAll('[data-devf-type="item-array"]').forEach(iaEl => {
