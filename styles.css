@@ -3225,6 +3225,73 @@ body.scene-editor-page {
   border-bottom: none;
 }
 
+.devf-sa-item--logic {
+  padding: 9px;
+  background: var(--panel);
+}
+
+.devf-sa-item--logic .devf-sa-header {
+  margin-bottom: 9px;
+}
+
+.devf-condition-grid,
+.devf-expression-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(74px, 0.38fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 7px;
+}
+
+.devf-value-card {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+}
+
+.devf-value-title {
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
+.devf-sa-item--logic .devf-field {
+  margin-bottom: 7px;
+}
+
+.devf-sa-item--logic .devf-field:last-child {
+  margin-bottom: 0;
+}
+
+.devf-condition-compare,
+.devf-expression-op {
+  padding-top: 4px;
+}
+
+.devf-expression-result {
+  max-width: 420px;
+  margin-bottom: 8px;
+}
+
+.devf-expression-result .devf-value-card {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+@media (max-width: 620px) {
+  .devf-condition-grid,
+  .devf-expression-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .devf-expression-result {
+    max-width: none;
+  }
+}
+
 .devf-sa-header {
   display: flex;
   align-items: center;

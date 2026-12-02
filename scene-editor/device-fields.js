@@ -342,7 +342,70 @@ function structItemFieldHtml(cf, value, enums, items, getPlacedDevices) {
     hint;
 }
 
+function specializedStructArrayHtml(idx, item, childFields, enums, items, getPlacedDevices) {
+  const fields = new Map(childFields.map(cf => [cf.path.split('[].')[1], cf]));
+  const get = key => getPath(item, key);
+  const control = (key, label, extra = '') => {
+    const cf = fields.get(key);
+    if (!cf) return '';
+    return `<div class="devf-field">${structItemFieldHtml({ ...cf, label }, get(key), enums, items, getPlacedDevices)}${extra}</div>`;
+  };
+  const selector = (key, label, rows) => {
+    const value = get(key);
+    const options = rows.map(o => `<option value="${esc(o.value)}"${String(value ?? '') === String(o.value) ? ' selected' : ''}>${esc(o.label)}</option>`).join('');
+    return `<div class="devf-field"><label class="devf-label">${esc(label)}</label><select class="devf-select" data-devf-sa-key="${esc(key)}" data-devf-sa-type="string">${options}</select></div>`;
+  };
+  const sourceMarkup = (key, title, isOperation) => {
+    const input = get(key) || {};
+    const base = `${key}.`;
+    const sourceType = input.valueSource?.sourceType || 'FixedNumeric';
+    const typeField = fields.get(`${base}inputType`);
+    let html = `<section class="devf-value-card"><div class="devf-value-title">${esc(title)}</div>`;
+
+    if (isOperation && typeField) {
+      const rows = enumOptions(typeField, enums).map(o => ({
+        ...o,
+        label: o.value === 'ValueSource' ? 'Choose a value' : o.value === 'NumericOperationResult' ? 'Numeric result' : o.value === 'BooleanOperationResult' ? 'Boolean result' : o.label,
+      }));
+      html += selector(`${base}inputType`, 'Input kind', rows);
+    }
+
+    if (input.inputType === 'ValueSource' || !input.inputType) {
+      const sourceField = fields.get(`${base}valueSource.sourceType`);
+      if (sourceField) html += selector(`${base}valueSource.sourceType`, 'Value from', enumOptions(sourceField, enums));
+      if (sourceType === 'FixedNumeric') html += control(`${base}valueSource.fixedValue`, 'Number');
+      else if (sourceType === 'FixedBoolean') {
+        const value = Number(get(`${base}valueSource.fixedValue`) || 0);
+        html += `<div class="devf-field"><label class="devf-label">Value</label><select class="devf-select" data-devf-sa-key="${esc(`${base}valueSource.fixedValue`)}" data-devf-sa-type="number"><option value="0"${value === 0 ? ' selected' : ''}>False</option><option value="1"${value !== 0 ? ' selected' : ''}>True</option></select></div>`;
+      } else if (sourceType === 'DeviceValue') html += control(`${base}valueSource.sourceDeviceInstanceId`, 'Blackboard variable');
+      else if (sourceType === 'PresetValue') html += control(`${base}valueSource.presetValueType`, 'System variable');
+    } else {
+      const nameKey = `${base}operationResultName`;
+      const value = get(nameKey) || '';
+      const nameLabel = key === 'lhsInput' ? 'Result name' : 'Previous result';
+      html += `<div class="devf-field"><label class="devf-label">${nameLabel}</label><input class="devf-input" type="text" data-devf-sa-key="${esc(nameKey)}" data-devf-sa-type="string" value="${esc(value)}">${key === 'lhsInput' ? '<div class="devf-hint">Other expressions can use this name as an input.</div>' : ''}</div>`;
+    }
+    return html + '</section>';
+  };
+
+  if (fields.has('compareType') && fields.has('lhsInput.inputType')) {
+    const compareRows = enumOptions(fields.get('compareType'), enums);
+    return `<div class="devf-sa-header"><span class="devf-sa-num">Condition ${idx + 1}</span><button class="devf-sa-remove" type="button" title="Remove condition">×</button></div>` +
+      `<div class="devf-condition-grid">${sourceMarkup('lhsInput', 'Left value', false)}<div class="devf-condition-compare">${selector('compareType', 'Compare', compareRows)}</div>${sourceMarkup('rhsInput', 'Right value', false)}</div>`;
+  }
+
+  if (fields.has('operator') && fields.has('lhsInput.inputType') && fields.has('rhsInput1.inputType')) {
+    const opRows = enumOptions(fields.get('operator'), enums);
+    return `<div class="devf-sa-header"><span class="devf-sa-num">Expression ${idx + 1}</span><button class="devf-sa-remove" type="button" title="Remove expression">×</button></div>` +
+      `<div class="devf-expression-result">${sourceMarkup('lhsInput', 'Result', true)}</div>` +
+      `<div class="devf-expression-inputs">${sourceMarkup('rhsInput1', 'Input 1', true)}<div class="devf-expression-op">${selector('operator', 'Operator', opRows)}</div>${sourceMarkup('rhsInput2', 'Input 2', true)}</div>`;
+  }
+  return null;
+}
+
 function renderStructArrayItemHtml(idx, item, childFields, enums, items, getPlacedDevices) {
+  const specialized = specializedStructArrayHtml(idx, item, childFields, enums, items, getPlacedDevices);
+  if (specialized !== null) return `<div class="devf-sa-item devf-sa-item--logic">${specialized}</div>`;
   const fieldsHtml = childFields.map(cf => {
     const key = cf.path.split('[].')[1];
     const [operand, member, leaf] = key.split('.');
@@ -370,6 +433,9 @@ function renderStructArrayItemHtml(idx, item, childFields, enums, items, getPlac
 
 function structArrayHtml(field, arr, childFields, enums, items, getPlacedDevices, maxNum) {
   const path = field.path;
+  const isConditions = path === 'conditions';
+  const isExpressions = path === 'variableOperations';
+  const addLabel = isConditions ? '+ Add condition' : isExpressions ? '+ Add expression' : '+ Add';
   const hint = field.description ? `<div class="devf-hint">${esc(field.description)}</div>` : '';
   const itemsHtml = arr.map((item, idx) =>
     renderStructArrayItemHtml(idx, item, childFields, enums, items, getPlacedDevices)
@@ -377,7 +443,7 @@ function structArrayHtml(field, arr, childFields, enums, items, getPlacedDevices
   return `<label class="devf-label">${esc(field.label)}</label>${hint}` +
     `<div class="devf-sa" data-devf-path="${esc(path)}" data-devf-type="struct-array" data-devf-max="${maxNum}">` +
       `<div class="devf-sa-list">${itemsHtml}</div>` +
-      `<button class="devf-sa-add button compact" type="button"${arr.length >= maxNum ? ' disabled' : ''}>+ Add</button>` +
+      `<button class="devf-sa-add button compact" type="button"${arr.length >= maxNum ? ' disabled' : ''}>${addLabel}</button>` +
     `</div>`;
 }
 
