@@ -119,7 +119,8 @@
       "validatorParam": {
         "minValue": 1,
         "maxValue": 120,
-        "valueSet": []
+        "valueSet": [],
+        "dynamicBounds": []
       },
       "advanced": false,
       "hidden": false,
@@ -251,7 +252,14 @@
       "validatorParam": {
         "minValue": 2,
         "maxValue": 100,
-        "valueSet": []
+        "valueSet": [],
+        "dynamicBounds": [
+          {
+            "boundTarget": "Min",
+            "sourcePath": "Root.PerTeamRules.Item.TeamId",
+            "offset": 0
+          }
+        ]
       },
       "advanced": false,
       "hidden": false,
@@ -263,6 +271,33 @@
       "description": "Set the number of teams in the game."
     },
     {
+      "path": "squadMinSize",
+      "schemaPath": "SquadMinSize",
+      "type": "Int",
+      "unrealType": "IntProperty",
+      "validator": "Class'/Script/TslGameMode.ModIntValidator'",
+      "validatorParam": {
+        "minValue": 0,
+        "maxValue": 10,
+        "valueSet": [],
+        "dynamicBounds": [
+          {
+            "boundTarget": "Max",
+            "sourcePath": "Root.SquadSize",
+            "offset": 0
+          }
+        ]
+      },
+      "advanced": false,
+      "hidden": false,
+      "labelKey": "K_IGU_75",
+      "labelNs": "NS_UGC_EDITMANAGER",
+      "descriptionKey": "K_IGU_76",
+      "descriptionNs": "NS_UGC_EDITMANAGER",
+      "label": "Minimum Team Size",
+      "description": "Set the minimum number of players per team."
+    },
+    {
       "path": "squadSize",
       "schemaPath": "SquadSize",
       "type": "Int",
@@ -271,16 +306,132 @@
       "validatorParam": {
         "minValue": 1,
         "maxValue": 10,
+        "valueSet": [],
+        "dynamicBounds": [
+          {
+            "boundTarget": "Min",
+            "sourcePath": "Root.SquadMinSize",
+            "offset": 0
+          }
+        ]
+      },
+      "advanced": false,
+      "hidden": false,
+      "labelKey": "K_IGU_77",
+      "labelNs": "NS_UGC_EDITMANAGER",
+      "descriptionKey": "K_IGU_78",
+      "descriptionNs": "NS_UGC_EDITMANAGER",
+      "label": "Maximum Team Size",
+      "description": "Set the maximum number of players per team."
+    },
+    {
+      "path": "perTeamRules",
+      "schemaPath": "PerTeamRules",
+      "type": "Array",
+      "unrealType": "ArrayProperty",
+      "validator": "Class'/Script/TslGameMode.ModArrayValidator'",
+      "validatorParam": {
+        "maxNum": 100,
+        "bIgnoreEmptyInitializedValue": false
+      },
+      "advanced": false,
+      "hidden": false,
+      "labelKey": "K_IGU_79",
+      "labelNs": "NS_UGC_EDITMANAGER",
+      "descriptionKey": "K_IGU_80",
+      "descriptionNs": "NS_UGC_EDITMANAGER",
+      "label": "Individual Team Settings",
+      "description": "Set player limits for each team individually. These settings take priority over the global settings. Teams with customized settings are displayed below."
+    },
+    {
+      "path": "perTeamRules[]",
+      "schemaPath": "PerTeamRules[]",
+      "type": "Object",
+      "unrealType": "ModPerTeamRuleData",
+      "validator": "",
+      "validatorParam": null,
+      "advanced": false,
+      "hidden": false,
+      "labelKey": "",
+      "labelNs": "",
+      "descriptionKey": "",
+      "descriptionNs": "",
+      "label": "",
+      "description": ""
+    },
+    {
+      "path": "perTeamRules[].teamId",
+      "schemaPath": "PerTeamRules[].TeamId",
+      "type": "Int",
+      "unrealType": "IntProperty",
+      "validator": "Class'/Script/TslGameMode.ModIntValidator'",
+      "validatorParam": {
+        "minValue": 1,
+        "maxValue": 100,
         "valueSet": []
       },
       "advanced": false,
       "hidden": false,
-      "labelKey": "K_IGU_28",
-      "labelNs": "NS_UGC_SETTINGS",
-      "descriptionKey": "K_IGU_09",
-      "descriptionNs": "NS_UGC_SETTINGS",
-      "label": "Team Size",
-      "description": "Set the number of players per team."
+      "labelKey": "K_IGU_02",
+      "labelNs": "NS_UGC_TEAMSETTING",
+      "descriptionKey": "",
+      "descriptionNs": "",
+      "label": "Team ID",
+      "description": ""
+    },
+    {
+      "path": "perTeamRules[].squadMinSize",
+      "schemaPath": "PerTeamRules[].SquadMinSize",
+      "type": "Int",
+      "unrealType": "IntProperty",
+      "validator": "Class'/Script/TslGameMode.ModIntValidator'",
+      "validatorParam": {
+        "minValue": 0,
+        "maxValue": 10,
+        "valueSet": [],
+        "dynamicBounds": [
+          {
+            "boundTarget": "Max",
+            "sourcePath": "SquadSize",
+            "offset": 0
+          }
+        ]
+      },
+      "advanced": false,
+      "hidden": false,
+      "labelKey": "K_IGU_03",
+      "labelNs": "NS_UGC_TEAMSETTING",
+      "descriptionKey": "",
+      "descriptionNs": "",
+      "label": "Minimum Players",
+      "description": ""
+    },
+    {
+      "path": "perTeamRules[].squadSize",
+      "schemaPath": "PerTeamRules[].SquadSize",
+      "type": "Int",
+      "unrealType": "IntProperty",
+      "validator": "Class'/Script/TslGameMode.ModIntValidator'",
+      "validatorParam": {
+        "minValue": 1,
+        "maxValue": 10,
+        "valueSet": [],
+        "dynamicBounds": [
+          {
+            "boundTarget": "Min",
+            "sourcePath": "SquadMinSize",
+            "offset": 0
+          }
+        ]
+      },
+      "advanced": false,
+      "hidden": false,
+      "labelKey": "K_IGU_04",
+      "labelNs": "NS_UGC_TEAMSETTING",
+      "descriptionKey": "",
+      "descriptionNs": "",
+      "label": "Maximum Players",
+      "description": ""
     },
     {
       "path": "teamKillDamageModifier",

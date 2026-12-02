@@ -171,11 +171,6 @@
   },
   {
     "rowName": "Attachment",
-    "itemId": "Item_Attach_Weapon_Lower_QuickDraw_Large_Crossbow_C",
-    "category": "EModItemCategory::Attachment"
-  },
-  {
-    "rowName": "Attachment",
     "itemId": "Item_Attach_Weapon_Lower_ThumbGrip_C",
     "category": "EModItemCategory::Attachment"
   },
@@ -432,6 +427,11 @@
   {
     "rowName": "Crossbow",
     "itemId": "Item_Weapon_Crossbow_C",
+    "category": "EModItemCategory::Crossbow"
+  },
+  {
+    "rowName": "Crossbow",
+    "itemId": "Item_Weapon_Revo7_C",
     "category": "EModItemCategory::Crossbow"
   },
   {

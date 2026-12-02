@@ -1700,6 +1700,9 @@
   "MI_Kiki_TrafficBarrierSystem_01_Proxy": {
     "AlphaTest": true
   },
+  "MI_Lion_Cage_Container_Mask_01": {
+    "AlphaTest": true
+  },
   "MI_Lion_Cage_Container_Mask_01_Proxy": {
     "AlphaTest": true
   },
@@ -2795,7 +2798,7 @@
   "TslGame/Content/Assets/ThirdParty/IndustrialCity/Materials/-Glass": {
     "AlphaTest": true
   },
-  "TslGame/Content/Assets/World/Baltic/Blueprints/Buildings/UniqueThemes/Observatory/MI/MI_Baltic_ExteriorEdgeDecal_02": {
+  "TslGame/Content/Assets/World/Arcade/Compound/Buildings/Materials/Compound_ShootRange/MI_Baltic_ExteriorEdgeDecal_02": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Blueprints/Buildings/UniqueThemes/Observatory/MI/MI_DOME_CHAINLINK_01": {
@@ -2870,7 +2873,7 @@
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Shared/MI_Baltic_Concrete_Damage_01": {
     "AlphaTest": true
   },
-  "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Shared/MI_Baltic_ExteriorEdgeDecal_03": {
+  "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Shared/MI_Baltic_ExteriorEdgeDecal_01": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Shared/MI_Baltic_Int_Trim_01": {
@@ -2927,9 +2930,6 @@
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Towns/Baltic_Town_Residential_03/MI_Baltic_Town_Residential_03_EdgeDecal_01": {
     "AlphaTest": true
   },
-  "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Towns/Baltic_Town_Residential_11/MI_Baltic_ExteriorEdgeDecal_01": {
-    "AlphaTest": true
-  },
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/Towns/Baltic_Town_Shop_Clothing/MI_Baltic_Int_Trim_02": {
     "AlphaTest": true
   },
@@ -2963,6 +2963,9 @@
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_Unique_PoliceStation/MI_Baltic_DirtDecal_Police_01": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_Unique_PoliceStation/MI_Baltic_ExteriorEdgeDecal_03": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_Unique_Power_Plant/MI_Baltic_Powerplant_Trim_Masked_01": {
     "AlphaTest": true
   },
@@ -2975,13 +2978,13 @@
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_unique_prison/MainTown/Indoor/MI_Baltic_Int_Trim_01_Prison": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_unique_prison/Official_House/MI_Baltic_Decal_ConcretePatch_10": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_unique_prison/Official_House/MI_Baltic_Town_Residential_02_MossDecal_02": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_unique_prison/Official_House/MI_Baltic_Unique_Prison_Official_House_EdgeDecal_01": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_unique_prison/SecurityPost/MI_Baltic_Decal_ConcretePatch_10": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Buildings/Materials/UniqueThemes/Baltic_unique_prison/SecurityPost/MI_Baltic_ExteriorEdgeDecal_SecPost_Ext_01": {
@@ -3047,12 +3050,6 @@
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Buildings/Materials/AHospital_ADecal_a": {
     "AlphaTest": true
   },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Buildings/Materials/ASchool_Books_c_Mat": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Buildings/Materials/M_Dark_Metal_2": {
-    "AlphaTest": true
-  },
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Buildings/Materials/M_Papers": {
     "AlphaTest": true
   },
@@ -3062,19 +3059,7 @@
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Buildings/Materials/M_Wood_White_01": {
     "AlphaTest": true
   },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/Decal/MI_TileConcreteDecal": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_barbedWire01": {
-    "AlphaTest": true
-  },
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_Chainlink01_wire": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_Fan01": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_FoldingChair01": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_haybale01": {
@@ -3087,12 +3072,6 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_MetalLocker_01": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_tarp02": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Common/Materials/MI_tarp03": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Baltic/Old/Assets/World/Vegetation/Grass/Materials/MI_town01_Grass": {
@@ -3254,6 +3233,9 @@
   "TslGame/Content/Assets/World/Baltic/Props/Decals/Materials/MI_Baltic_Ground_Rubble_02": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Baltic/Props/Decals/Materials/MI_Baltic_MossDecal_01": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Baltic/Props/Decals/Materials/MI_Baltic_MossDecal_2": {
     "AlphaTest": true
   },
@@ -3398,6 +3380,9 @@
   "TslGame/Content/Assets/World/Buildings/Materials/AlpineHouse_HayMask_Mat": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Buildings/Materials/ASchool_Books_c_Mat": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Buildings/Materials/ASchool_Carpet_Mat": {
     "AlphaTest": true
   },
@@ -3407,6 +3392,15 @@
   "TslGame/Content/Assets/World/Buildings/Materials/DihorOtok/MI_DO_Trim_01": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Buildings/Materials/Masks/cartel_mansion_decals/Desert_R_Decal_a_Mat": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Buildings/Materials/Masks/cartel_mansion_decals/Desert_R_Decal_b_Mat": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Buildings/Materials/Masks/cartel_mansion_decals/MI_CornerDecal_7": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Buildings/Materials/Masks/cartel_mansion_decals/MI_Wall_Damage_01": {
     "AlphaTest": true
   },
@@ -3414,12 +3408,6 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Buildings/Materials/Masks/cartel_mansion_decals/MI_Wall_Damage_12": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Buildings/Materials/Masks/Desert_R_Decal_a_Mat": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Buildings/Materials/Masks/Desert_R_Decal_b_Mat": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Buildings/Materials/Masks/Desert_R_Decal_c_Mat": {
@@ -3459,9 +3447,6 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Buildings/Materials/Masks/MI_CornerDecal_6": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Buildings/Materials/Masks/MI_CornerDecal_7": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Buildings/Materials/Masks/MI_CornerDecal_8": {
@@ -3539,6 +3524,9 @@
   "TslGame/Content/Assets/World/Buildings/Materials/M_Arena_Cloth_Bilboard2": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Buildings/Materials/M_Dark_Metal_2": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Buildings/Materials/M_Metal_Rust_Dark": {
     "AlphaTest": true
   },
@@ -3558,6 +3546,12 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Chimera/Props/Materials/MI_Chimera_Tablecloth_01_dusty": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Collaboration/AssassinsCreed/Material/M_AC_Glass_Inst1": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Collaboration/AssassinsCreed/Material/M_AC_Glass_Inst2": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Decals/DihorOtok/Materials/MI_DO_Decal_Rust_01": {
@@ -3593,6 +3587,9 @@
   "TslGame/Content/Assets/World/Common/Materials/Decal/MI_Desert_GasStationVamos_02": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Common/Materials/Decal/MI_TileConcreteDecal": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Common/Materials/Desert/MI_Desert_RaceFlags_03": {
     "AlphaTest": true
   },
@@ -3608,6 +3605,9 @@
   "TslGame/Content/Assets/World/Common/Materials/MI_bamboo_LG": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Common/Materials/MI_barbedWire01": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Common/Materials/MI_bed_Grid": {
     "AlphaTest": true
   },
@@ -3617,10 +3617,16 @@
   "TslGame/Content/Assets/World/Common/Materials/MI_chimney04": {
     "AlphaTest": true
   },
+  "TslGame/Content/Assets/World/Common/Materials/MI_Fan01": {
+    "AlphaTest": true
+  },
   "TslGame/Content/Assets/World/Common/Materials/MI_Fence01": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Materials/MI_Fence01_wire": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Common/Materials/MI_FoldingChair01": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Materials/MI_heybale02": {
@@ -3630,6 +3636,12 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Materials/MI_Savage_RoadLine_01": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Common/Materials/MI_tarp02": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Common/Materials/MI_tarp03": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Materials/MI_vintage_set1": {
@@ -3654,6 +3666,9 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Materials/Savage/Fences/MI_Savage_FenceRazorWire_01": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Assets/World/Common/Materials/Savage/Lion/MI_Lion_Cage_Container_Mask_01": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Common/Materials/Savage/Lion/MI_Lion_Small_Chair_Mask_02": {
@@ -3696,12 +3711,6 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/DihorOtok_S7/Props/Materials/MI_VS7_Concrete_Decal_01": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Heaven/AssassinsCreed/Material/M_AC_Glass_Inst1": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Heaven/AssassinsCreed/Material/M_AC_Glass_Inst2": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Heaven/Buildings/Materials/Heaven_Trailer_01/MI_Heaven_Trailer_01_DamageDecals_04": {
@@ -3801,9 +3810,6 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/MI_WIndowGlass5": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/M_Glass": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Neon/Buildings/Materials/Unique/Stadium/MI_NE_Stadium_Edge_Decals_01": {
@@ -4128,9 +4134,6 @@
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Vegetation/Lion/Materials/M_Lion_Fern_03": {
-    "AlphaTest": true
-  },
-  "TslGame/Content/Assets/World/Vikendi/Buildings/Materials/HS/HS_Warehouse_01/MI_Baltic_MossDecal_01": {
     "AlphaTest": true
   },
   "TslGame/Content/Assets/World/Vikendi/Buildings/Materials/Unique/CoalMIne/MI_VK_CoalMine_Warehouse_01_Decals": {
@@ -5586,6 +5589,9 @@
     "AlphaTest": true
   },
   "TslGame/Content/Maps/lobby/lobby_customize/lobby_customize_VelocityGarage/Decals/MI_Lynx_ExteriorDecals_02": {
+    "AlphaTest": true
+  },
+  "TslGame/Content/Vehicles/Buggy/Materials/M_Glass": {
     "AlphaTest": true
   },
   "TslGame/Content/Vehicles/Uaz/Materials/MI_Uaz_New_F_01": {

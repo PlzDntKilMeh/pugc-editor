@@ -105,6 +105,58 @@
       "rowName": "ECheckpointShape_Circle"
     }
   ],
+  "EConditionCompareType": [
+    {
+      "value": "Equal",
+      "label": "==",
+      "key": "K_IGU_119",
+      "rowName": "EConditionCompareType_Equal"
+    },
+    {
+      "value": "NotEqual",
+      "label": "!=",
+      "key": "K_IGU_120",
+      "rowName": "EConditionCompareType_NotEqual"
+    },
+    {
+      "value": "Greater",
+      "label": ">",
+      "key": "K_IGU_121",
+      "rowName": "EConditionCompareType_Greater"
+    },
+    {
+      "value": "GreaterOrEqual",
+      "label": ">=",
+      "key": "K_IGU_122",
+      "rowName": "EConditionCompareType_GreaterOrEqual"
+    },
+    {
+      "value": "Less",
+      "label": "<",
+      "key": "K_IGU_123",
+      "rowName": "EConditionCompareType_Less"
+    },
+    {
+      "value": "LessOrEqual",
+      "label": "<=",
+      "key": "K_IGU_124",
+      "rowName": "EConditionCompareType_LessOrEqual"
+    }
+  ],
+  "EConditionOperatorType": [
+    {
+      "value": "And",
+      "label": "and",
+      "key": "K_IGU_110",
+      "rowName": "EConditionOperatorType_And"
+    },
+    {
+      "value": "Or",
+      "label": "or",
+      "key": "K_IGU_111",
+      "rowName": "EConditionOperatorType_Or"
+    }
+  ],
   "EDamageTypeCategory": [
     {
       "value": "Damage_BleedOut",
@@ -515,6 +567,20 @@
       "rowName": "EModAirborneRouteType_Random"
     }
   ],
+  "EModBoolean": [
+    {
+      "value": "True",
+      "label": "TRUE",
+      "key": "K_IGU_135",
+      "rowName": "EModBoolean_True"
+    },
+    {
+      "value": "False",
+      "label": "FALSE",
+      "key": "K_IGU_136",
+      "rowName": "EModBoolean_False"
+    }
+  ],
   "EModColorType": [
     {
       "value": "Black",
@@ -619,6 +685,20 @@
       "label": "Prone",
       "key": "K_IGU_077",
       "rowName": "EModDummyPlayerStanceOption_Prone"
+    }
+  ],
+  "EModExpression": [
+    {
+      "value": "NewBool",
+      "label": "New Boolean Expression",
+      "key": "K_IGU_133",
+      "rowName": "EModExpression_NewBool"
+    },
+    {
+      "value": "NewNumeric",
+      "label": "New Numeric Expression",
+      "key": "K_IGU_134",
+      "rowName": "EModExpression_NewNumeric"
     }
   ],
   "EModHeadIconType": [
@@ -799,6 +879,32 @@
       "label": "Spot Light",
       "key": "K_IGU_082",
       "rowName": "EModLightType_SpotLight"
+    }
+  ],
+  "EModNumericPresetValueType": [
+    {
+      "value": "CurrentRoundNum",
+      "label": "Current Round",
+      "key": "K_IGU_115",
+      "rowName": "EModNumericPresetValueType_CurrentRoundNum"
+    },
+    {
+      "value": "AlivePlayersNum",
+      "label": "Surviving Players",
+      "key": "K_IGU_116",
+      "rowName": "EModNumericPresetValueType_AlivePlayersNum"
+    },
+    {
+      "value": "MatchElapsedTimeSec",
+      "label": "Elapsed Game Time",
+      "key": "K_IGU_117",
+      "rowName": "EModNumericPresetValueType_MatchElapsedTimeSec"
+    },
+    {
+      "value": "JoinPlayersNum",
+      "label": "Players in Match",
+      "key": "K_IGU_118",
+      "rowName": "EModNumericPresetValueType_JoinPlayersNum"
     }
   ],
   "EModObjectSubCategory": [
@@ -1079,6 +1185,32 @@
       "rowName": "EModUserSelectPlayType_NONSHOOTING_DEFENSE"
     }
   ],
+  "EModValueSourceType": [
+    {
+      "value": "FixedBoolean",
+      "label": "Boolean",
+      "key": "K_IGU_109",
+      "rowName": "EModValueSourceType_FixedBoolean"
+    },
+    {
+      "value": "DeviceValue",
+      "label": "Blackboard",
+      "key": "K_IGU_112",
+      "rowName": "EModValueSourceType_DeviceValue"
+    },
+    {
+      "value": "FixedNumeric",
+      "label": "Input",
+      "key": "K_IGU_113",
+      "rowName": "EModValueSourceType_FixedNumeric"
+    },
+    {
+      "value": "PresetValue",
+      "label": "System Variable",
+      "key": "K_IGU_114",
+      "rowName": "EModValueSourceType_PresetValue"
+    }
+  ],
   "EModVolumeShape": [
     {
       "value": "Box",
@@ -1253,6 +1385,96 @@
       "label": "Center",
       "key": "K_IGU_099",
       "rowName": "ETimerWidgetLocation_Center"
+    }
+  ],
+  "EVariableOperatorType": [
+    {
+      "value": "And",
+      "label": "and",
+      "key": "K_IGU_110",
+      "rowName": "EVariableOperatorType_And"
+    },
+    {
+      "value": "Or",
+      "label": "or",
+      "key": "K_IGU_111",
+      "rowName": "EVariableOperatorType_Or"
+    },
+    {
+      "value": "Add",
+      "label": "+",
+      "key": "K_IGU_126",
+      "rowName": "EVariableOperatorType_Add"
+    },
+    {
+      "value": "Subtract",
+      "label": "-",
+      "key": "K_IGU_127",
+      "rowName": "EVariableOperatorType_Subtract"
+    },
+    {
+      "value": "Multiply",
+      "label": "*",
+      "key": "K_IGU_128",
+      "rowName": "EVariableOperatorType_Multiply"
+    },
+    {
+      "value": "Divide",
+      "label": "/",
+      "key": "K_IGU_129",
+      "rowName": "EVariableOperatorType_Divide"
+    },
+    {
+      "value": "Modulo",
+      "label": "%",
+      "key": "K_IGU_130",
+      "rowName": "EVariableOperatorType_Modulo"
+    },
+    {
+      "value": "Set",
+      "label": "Set",
+      "key": "K_IGU_131",
+      "rowName": "EVariableOperatorType_Set"
+    }
+  ],
+  "EVariableScope": [
+    {
+      "value": "Global",
+      "label": "Global",
+      "key": "K_IGU_104",
+      "rowName": "EVariableScope_Global"
+    },
+    {
+      "value": "Player",
+      "label": "Player",
+      "key": "K_IGU_105",
+      "rowName": "EVariableScope_Player"
+    },
+    {
+      "value": "Team",
+      "label": "Team",
+      "key": "K_IGU_106",
+      "rowName": "EVariableScope_Team"
+    }
+  ],
+  "EVariableType": [
+    {
+      "value": "Int",
+      "label": "Integer",
+      "key": "K_IGU_107",
+      "rowName": "EVariableType_Int"
+    },
+    {
+      "value": "Float",
+      "label": "Float",
+      "key": "K_IGU_108",
+      "rowName": "EVariableType_Float"
+    },
+    {
+      "value": "Bool",
+      "label": "Boolean",
+      "key": "K_IGU_109",
+      "rowName": "EVariableType_Bool"
     }
   ]
 }
